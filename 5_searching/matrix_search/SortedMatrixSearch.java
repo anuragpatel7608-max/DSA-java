@@ -1,6 +1,6 @@
+
 import java.util.Arrays;
 
-public class SortedMatrixSearch {
     public static void main(String[] args) {
         int[][] mat ={{1,2,3,4},{5,6,7,8},{9,10,11,12},{13,14,15,16}};
         System.out.println(Arrays.toString(matrixSearch(mat, 14)));

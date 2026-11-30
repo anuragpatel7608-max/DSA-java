@@ -1,21 +1,41 @@
+//54. Spiral Matrix
 class Solution {
-    public int[][] generateMatrix(int n) {
-        int[][] matrix =new int[n][n];
+    public List<Integer> spiralOrder(int[][] matrix) {
 
-        int endStarting =n-1/2;
-        int start =0;
-        int val =1;
-        while(start <= endStarting){
+        ArrayList<Integer> ans = new ArrayList<>();
+
+        int m = matrix.length;
+        int n = matrix[0].length;
+
+        int endStarting = (Math.min(m, n) - 1) / 2;
+
+        int start = 0;
+
+        while (start <= endStarting) {
+
             int top = start;
-            int bottom = n - 1 - start;
+            int bottom = m - 1 - start;
             int left = start;
             int right = n - 1 - start;
 
-            // only one block in matrix
-            if (left == right && top== bottom) {
-                matrix[top][top] =val;
-                return matrix;
+            // Only one row remains
+            if (top == bottom) {
+                for (int j = left; j <= right; j++) {
+                    ans.add(matrix[top][j]);
+                }
+                start++;
+                continue;
             }
+
+            // Only one column remains
+            if (left == right) {
+                for (int i = top; i <= bottom; i++) {
+                    ans.add(matrix[i][left]);
+                }
+                start++;
+                continue;
+            }
+
             int[] counter = {top, left};
             String action = "top";
 
@@ -26,7 +46,7 @@ class Solution {
 
                     case "top":
 
-                        matrix[counter[0]][counter[1]]=val++;
+                        ans.add(matrix[counter[0]][counter[1]]);
 
                         if (counter[1] == right) {
                             action = "right";
@@ -38,7 +58,7 @@ class Solution {
 
                     case "right":
 
-                        matrix[counter[0]][counter[1]]=val++;
+                        ans.add(matrix[counter[0]][counter[1]]);
 
                         if (counter[0] == bottom) {
                             action = "bottom";
@@ -50,7 +70,7 @@ class Solution {
 
                     case "bottom":
 
-                        matrix[counter[0]][counter[1]]=val++;
+                        ans.add(matrix[counter[0]][counter[1]]);
 
                         if (counter[1] == left) {
                             action = "left";
@@ -66,7 +86,7 @@ class Solution {
                             break traverse;
                         }
 
-                        matrix[counter[0]][counter[1]]=val++;
+                        ans.add(matrix[counter[0]][counter[1]]);
                         counter[0]--;
                         break;
                 }
@@ -74,6 +94,7 @@ class Solution {
 
             start++;
         }
-        return matrix;
+
+        return ans;
     }
 }
