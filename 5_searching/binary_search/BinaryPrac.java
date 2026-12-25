@@ -3,7 +3,7 @@
 
 public class BinaryPrac{
     public static void main(String[] args) {
-        int[] arr ={-12,-4,-1,0,1,2,6,7,8,9};
+        int[] arr ={2,2,2,3,2,2,2};
         int target =2;
         int res=binarySearch(arr, 0, arr.length -1, target);
         System.out.println(target+" found in index : "+res);
